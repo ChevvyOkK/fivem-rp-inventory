@@ -1,0 +1,158 @@
+:root {
+  --panel: rgba(18, 22, 30, 0.94);
+  --slot: rgba(255, 255, 255, 0.05);
+  --slot-filled: rgba(255, 255, 255, 0.11);
+  --line: rgba(255, 255, 255, 0.14);
+  --text: #eef1f6;
+  --muted: #98a1b3;
+  --accent: #6fe39a;
+  --warn: #ff7a6b;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  color: var(--text);
+}
+
+html,
+body {
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.panels {
+  display: flex;
+  gap: 24px;
+}
+
+.panel {
+  width: 430px;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.panel h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.weight {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.bar {
+  height: 5px;
+  margin: 8px 0 12px;
+  background: var(--slot);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.fill.full {
+  background: var(--warn);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.slot {
+  aspect-ratio: 1;
+  background: var(--slot);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.slot.filled {
+  background: var(--slot-filled);
+}
+
+.item {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.15;
+  cursor: grab;
+}
+
+.count {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.menu {
+  position: fixed;
+  z-index: 10;
+  min-width: 170px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.menu li {
+  padding: 7px 10px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.menu li:hover {
+  background: var(--slot-filled);
+}
+
+.toast {
+  position: fixed;
+  bottom: 40px;
+  padding: 9px 16px;
+  background: var(--panel);
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  font-size: 14px;
+}
