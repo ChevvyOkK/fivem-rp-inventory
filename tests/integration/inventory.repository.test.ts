@@ -359,8 +359,8 @@ describe('concurrency: nothing appears out of thin air', () => {
   });
 
   it('opposite hand-overs between two players finish without deadlock and keep every item', async () => {
-    const a = await inventory('player:1');
-    const b = await inventory('player:2');
+    const a = await inventory('player:1', 50);
+    const b = await inventory('player:2', 50);
     await stock(a, 'scrap', 50);
     await stock(b, 'scrap', 50);
     await stock(a, 'water', 10);
