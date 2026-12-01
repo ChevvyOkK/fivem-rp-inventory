@@ -1,0 +1,23 @@
+# MariaDB for local development and integration tests. FXServer itself runs on the host (txAdmin).
+services:
+  mariadb:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: fivem
+      MARIADB_USER: fivem
+      MARIADB_PASSWORD: fivem_dev_password
+      MARIADB_ROOT_PASSWORD: root_dev_password
+    ports:
+      - '127.0.0.1:3308:3306'
+    volumes:
+      - mariadb-data:/var/lib/mysql
+      - ./docker/mariadb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mariadb-data:
